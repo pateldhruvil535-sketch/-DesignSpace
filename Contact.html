@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DesignSpace Contact</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f5f5;
+color:#222;
+overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+background:#fff;
+border-bottom:1px solid #ececec;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 2px 10px rgba(0,0,0,0.03);
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+.nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0;
+}
+
+.logo img{
+height:70px;
+border-radius:12px;
+object-fit:cover;
+}
+
+.menu{
+list-style:none;
+display:flex;
+align-items:center;
+gap:28px;
+margin:0;
+padding:0;
+}
+
+.menu li{
+display:flex;
+align-items:center;
+}
+
+.menu a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+font-size:15px;
+transition:0.3s;
+position:relative;
+}
+
+.menu a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-5px;
+width:0;
+height:2px;
+background:#d43e76;
+transition:0.3s;
+}
+
+.menu a:hover{
+color:#d43e76;
+}
+
+.menu a:hover::after{
+width:100%;
+}
+
+/* BUTTON */
+
+.login-btn{
+padding:11px 24px;
+border:none;
+background:#111;
+color:#fff;
+border-radius:40px;
+font-size:15px;
+font-weight:500;
+cursor:pointer;
+transition:0.3s;
+}
+
+.login-btn:hover{
+background:#d43e76;
+transform:translateY(-2px);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+text-align:center;
+padding:80px 20px 45px;
+}
+
+.hero h1{
+font-size:58px;
+font-weight:600;
+margin-bottom:18px;
+color:#111;
+}
+
+.hero p{
+max-width:760px;
+margin:auto;
+font-size:17px;
+line-height:1.9;
+color:#666;
+}
+
+/* ================= CONTACT FORM ================= */
+
+.contact-wrap{
+padding-bottom:90px;
+display:flex;
+justify-content:center;
+}
+
+.contact-box{
+width:100%;
+max-width:700px;
+background:#fff;
+padding:45px;
+border-radius:24px;
+box-shadow:0 10px 35px rgba(0,0,0,0.08);
+}
+
+.contact-box label{
+font-size:15px;
+font-weight:600;
+margin-bottom:8px;
+display:block;
+color:#222;
+}
+
+.form-control,
+.form-select{
+height:55px;
+border-radius:12px;
+border:1px solid #ddd;
+padding:12px 16px;
+font-size:15px;
+box-shadow:none !important;
+transition:0.3s;
+}
+
+.form-control:focus,
+.form-select:focus{
+border-color:#d43e76;
+}
+
+textarea.form-control{
+height:130px;
+resize:none;
+padding-top:14px;
+}
+
+.file-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+input[type=file]{
+padding:12px;
+}
+
+.submit-btn{
+width:100%;
+height:60px;
+border:none;
+border-radius:40px;
+background:#d43e76;
+color:#fff;
+font-size:22px;
+font-weight:500;
+margin-top:10px;
+transition:0.3s;
+}
+
+.submit-btn:hover{
+background:#111;
+transform:translateY(-2px);
+}
+
+/* ================= LOGIN MODAL ================= */
+
+.login-box{
+border:none;
+border-radius:20px;
+padding:10px;
+}
+
+.modal-header h4{
+font-weight:600;
+}
+
+.form-check-label{
+padding-left:6px;
+}
+
+/* ================= NEWSLETTER ================= */
+
+.newsletter{
+background:#fff;
+padding:80px 20px;
+border-top:1px solid #ececec;
+text-align:center;
+}
+
+.newsletter h2{
+font-size:40px;
+font-weight:600;
+margin-bottom:12px;
+color:#111;
+}
+
+.newsletter p{
+font-size:16px;
+color:#666;
+margin-bottom:35px;
+}
+
+.newsletter form{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:15px;
+max-width:700px;
+margin:auto;
+flex-wrap:wrap;
+}
+
+.newsletter input{
+flex:1;
+min-width:260px;
+height:58px;
+border:1px solid #ddd;
+border-radius:40px;
+padding:0 20px;
+font-size:15px;
+outline:none;
+transition:0.3s;
+}
+
+.newsletter input:focus{
+border-color:#d43e76;
+}
+
+.newsletter button{
+height:58px;
+padding:0 32px;
+border:none;
+border-radius:40px;
+background:#d43e76;
+color:#fff;
+font-size:16px;
+font-weight:600;
+transition:0.3s;
+}
+
+.newsletter button:hover{
+background:#111;
+transform:translateY(-2px);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+background:#111;
+color:#aaa;
+text-align:center;
+padding:22px;
+font-size:15px;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+.nav{
+flex-direction:column;
+gap:18px;
+}
+
+.menu{
+flex-wrap:wrap;
+justify-content:center;
+gap:18px;
+}
+
+.hero{
+padding-top:60px;
+}
+
+.hero h1{
+font-size:40px;
+}
+
+.hero p{
+font-size:15px;
+line-height:1.7;
+}
+
+.contact-box{
+padding:28px;
+border-radius:18px;
+}
+
+.file-grid{
+grid-template-columns:1fr;
+}
+
+.newsletter{
+padding:60px 20px;
+}
+
+.newsletter h2{
+font-size:32px;
+}
+
+.newsletter form{
+flex-direction:column;
+}
+
+.newsletter input,
+.newsletter button{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+<div class="container nav">
+
+<div class="logo">
+<img src="./image.png" alt="Logo">
+</div>
+
+<ul class="menu">
+
+<li><a href="./index.html">Home</a></li>
+
+<li><a href="./about.html">About</a></li>
+
+<li><a href="./contact.html">Contact</a></li>
+
+<li>
+<button class="login-btn"
+data-bs-toggle="modal"
+data-bs-target="#loginModal">
+
+Sign In
+
+</button>
+</li>
+
+</ul>
+
+</div>
+
+</header>
+
+<!-- ================= LOGIN MODAL ================= -->
+
+<div class="modal fade" id="loginModal">
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content login-box">
+
+<div class="modal-header border-0">
+
+<h4>Login Form</h4>
+
+<button class="btn-close"
+data-bs-dismiss="modal"></button>
+
+</div>
+
+<div class="modal-body">
+
+<form>
+
+<div class="mb-3">
+
+<label>Email Address</label>
+
+<input type="email"
+class="form-control"
+placeholder="Enter your email">
+
+</div>
+
+<div class="mb-3">
+
+<label>Password</label>
+
+<input type="password"
+class="form-control"
+placeholder="Enter your password">
+
+</div>
+
+<div class="mb-3 form-check">
+
+<input type="checkbox"
+class="form-check-input"
+id="remember">
+
+<label class="form-check-label"
+for="remember">
+
+Remember Me
+
+</label>
+
+</div>
+
+<button class="btn btn-dark w-100 py-2">
+
+Login
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<h1>Contact Us</h1>
+
+<p>
+
+For partnerships, editorial reviews, collaborations,
+or any other inquiries, feel free to connect with us
+through the contact form below.
+
+</p>
+
+</section>
+
+<!-- ================= CONTACT FORM ================= -->
+
+<section class="contact-wrap">
+
+<div class="contact-box">
+
+<div class="mb-4">
+
+<label>Reason For Contact</label>
+
+<select class="form-select">
+
+<option>Advertise</option>
+
+<option>Feature My Project</option>
+
+<option>Need Design Help</option>
+
+<option>Partnership</option>
+
+<option>Business Inquiry</option>
+
+</select>
+
+</div>
+
+<div class="mb-4">
+
+<label>Full Name</label>
+
+<input type="text"
+class="form-control"
+placeholder="Enter your full name">
+
+</div>
+
+<div class="mb-4">
+
+<label>Email Address</label>
+
+<input type="email"
+class="form-control"
+placeholder="Enter your email">
+
+</div>
+
+<div class="mb-4">
+
+<label>Your Message</label>
+
+<textarea class="form-control"
+placeholder="Write your message here..."></textarea>
+
+</div>
+
+<div class="mb-4">
+
+<label>Upload Images</label>
+
+<div class="file-grid">
+
+<input type="file" class="form-control">
+
+<input type="file" class="form-control">
+
+<input type="file" class="form-control">
+
+<input type="file" class="form-control">
+
+</div>
+
+</div>
+
+<button class="submit-btn">
+
+Submit Inquiry
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+
+<section class="newsletter">
+
+<div class="container">
+
+<h2>Get Weekly Design Inspiration</h2>
+
+<p>
+
+Subscribe to receive modern interior ideas,
+stylish trends, and creative inspiration.
+
+</p>
+
+<form>
+
+<input type="email"
+placeholder="Enter your email address">
+
+<button>
+
+Subscribe Now
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<p>
+
+© 2026 DesignSpace. Crafted with style & creativity.
+
+</p>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

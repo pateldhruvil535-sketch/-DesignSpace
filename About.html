@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DesignSpace - About Us</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#fff;
+  color:#222;
+  line-height:1.6;
+}
+
+/* HEADER */
+.header{
+  background:#fff;
+  border-bottom:1px solid #eee;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 0;
+}
+
+.logo img{
+  height:70px;
+  border-radius:10px;
+}
+
+.menu{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.menu li{
+  display:flex;
+  align-items:center;
+}
+
+.menu a{
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.menu a:hover{
+  color:#d43e76;
+}
+
+/* Sign In Button */
+.login-btn{
+  padding:10px 22px;
+  border:none;
+  background:#000;
+  color:#fff;
+  border-radius:30px;
+  font-weight:500;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.login-btn:hover{
+  background:#d43e76;
+}
+
+/* HERO */
+.hero{
+  padding:70px 0;
+  background:#f8f8f8;
+}
+
+.hero_content{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:50px;
+  flex-wrap:wrap;
+}
+
+.main_topic{
+  flex:1;
+  min-width:300px;
+}
+
+.main_topic h1{
+  font-size:48px;
+  margin-bottom:20px;
+}
+
+.main_topic p{
+  margin-bottom:15px;
+  color:#555;
+}
+
+.image_section{
+  flex:1;
+  min-width:300px;
+  height:620px;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.image_section img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+    filter: brightness(2px);
+  transition:.4s;
+}
+
+.image_section img:hover{
+  transform:scale(1.08);
+}
+
+/* FOLLOWERS */
+.follower_section{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+  margin-top:70px;
+}
+
+.box{
+  background:#d43e76;
+  color:#fff;
+  padding:30px 20px;
+  border-radius:20px;
+  text-align:center;
+  transition:.4s;
+}
+
+.box:hover{
+  transform:translateY(-8px);
+  background:#111;
+}
+
+/* DESCRIPTION */
+.description{
+  margin-top:80px;
+  background:#f9f9f9;
+  padding:50px;
+  border-radius:20px;
+}
+
+.description h2{
+  font-size:36px;
+  margin-bottom:20px;
+}
+
+.description p{
+  margin-bottom:15px;
+  color:#444;
+}
+
+/* NEWSLETTER */
+.sign-box{
+  margin-top:80px;
+}
+
+.content-box{
+  background:linear-gradient(135deg,#d43e76,#9f6dff);
+  color:#fff;
+  padding:50px;
+  border-radius:25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+.left{
+  flex:1;
+  min-width:280px;
+}
+
+.left h2{
+  margin-bottom:10px;
+}
+
+.form{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.form input{
+  padding:14px 20px;
+  border:none;
+  border-radius:30px;
+  width:250px;
+}
+
+.form button{
+  padding:14px 22px;
+  border:none;
+  border-radius:30px;
+  background:#111;
+  color:#fff;
+  cursor:pointer;
+}
+
+.form button:hover{
+  background:#fff;
+  color:#111;
+}
+
+/* FOOTER NEWSLETTER */
+.newsletter{
+  margin-top:90px;
+  background:#111;
+  color:#fff;
+  text-align:center;
+  padding:70px 20px;
+}
+
+.newsletter p{
+  color:#ccc;
+  margin:15px 0;
+}
+
+.newsletter form{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.newsletter input{
+  padding:12px;
+  border:none;
+  border-radius:5px;
+  width:250px;
+}
+
+.newsletter button{
+  padding:12px 20px;
+  border:none;
+  background:#d43e76;
+  color:#fff;
+  border-radius:5px;
+}
+
+/* FOOTER */
+footer{
+  background:#000;
+  color:#aaa;
+  text-align:center;
+  padding:20px;
+}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+
+.hero_content{
+  flex-direction:column;
+}
+
+.follower_section{
+  grid-template-columns:repeat(2,1fr);
+}
+
+.main_topic h1{
+  font-size:38px;
+}
+
+}
+
+@media(max-width:768px){
+
+.nav{
+  flex-direction:column;
+  gap:15px;
+}
+
+.menu{
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.follower_section{
+  grid-template-columns:1fr;
+}
+
+.main_topic h1{
+  font-size:30px;
+}
+
+.description{
+  padding:30px;
+}
+
+.content-box{
+  padding:30px;
+}
+
+.form{
+  flex-direction:column;
+}
+
+.form input,
+.form button{
+  width:100%;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+  <!-- Header -->
+<header class="header">
+  <div class="container nav">
+
+    <div class="logo">
+      <img src="./image.png" height="80px" style="border-radius:8px;">
+    </div>
+
+    <ul class="menu">
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+      <br>
+      <!-- SIGN IN BUTTON -->
+      <li>
+        <button class="login-btn" data-bs-toggle="modal" data-bs-target="#loginModal">
+          Sign In
+        </button>
+      </li>
+    </ul>
+
+  </div>
+</header>
+
+
+<!-- LOGIN MODAL -->
+<div class="modal fade" id="loginModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content login-box">
+
+      <div class="modal-header border-0">
+        <h4 class="fw-bold">Login Form</h4>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <form>
+
+          <div class="mb-3">
+            <label>Email</label>
+            <input type="email" class="form-control" placeholder="Enter Email">
+          </div>
+
+          <div class="mb-3">
+            <label>Password</label>
+            <input type="password" class="form-control" placeholder="Enter Password">
+          </div>
+
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input">
+            
+            <label class="form-check-label" style="padding: 1px;">Remember Me</label>
+          </div>
+
+          <button class="btn btn-dark w-100">Login</button>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- HERO -->
+<section class="hero">
+<div class="container hero_content">
+
+<div class="main_topic">
+<h1>About Home Designing</h1>
+
+<p>
+At DesignSpace, we believe in making interiors inspiring and accessible.
+We help people discover beautiful rooms, products and ideas that transform homes.
+</p>
+
+<p>
+Explore stunning home tours, trending décor ideas, furniture inspiration
+and pre-styled spaces ready to recreate.
+</p>
+</div>
+
+<div class="image_section">
+<img src="https://media.istockphoto.com/id/1474516553/photo/augmented-reality-concept-hand-holding-tablet-with-ar-application-used-to-simulate-furniture.jpg?s=612x612&w=0&k=20&c=xyB1B-J9sxlOWNnHKsZ1qTYCQ7yDbgL6auGn-UOuI4s=" alt="Interior" >
+</div>
+
+</div>
+</section>
+
+
+<!-- FOLLOWERS -->
+<section class="container">
+<div class="follower_section">
+
+<div class="box">
+<h2>3M</h2>
+<p>Facebook Followers</p>
+</div>
+
+<div class="box">
+<h2>180K</h2>
+<p>YouTube Followers</p>
+</div>
+
+<div class="box">
+<h2>780K</h2>
+<p>Pinterest Followers</p>
+</div>
+
+<div class="box">
+<h2>100K</h2>
+<p>Instagram Followers</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- DESCRIPTION -->
+<section class="container">
+<div class="description">
+
+<h2>Maximize Your Design Experience</h2>
+
+<p><b>1.</b> Join our newsletter for weekly home design inspiration.</p>
+
+<p><b>2.</b> Save ideas to your Pinterest mood board.</p>
+
+<p><b>3.</b> Explore ready-made styled room inspirations.</p>
+
+<p><b>4.</b> Contact us anytime with ideas or project needs.</p>
+
+<p><b>5.</b> Follow us on social media for daily design trends.</p>
+
+</div>
+</section>
+
+
+<!-- NEWSLETTER BOX -->
+<section class="container sign-box">
+<div class="content-box">
+
+<div class="left">
+<h2>Subscribe to our newsletter</h2>
+<p>
+Join 20,000+ design lovers and receive exclusive content weekly.
+</p>
+</div>
+
+<div class="form">
+<input type="email" placeholder="Enter your email">
+<button>Subscribe</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- FOOTER NEWSLETTER -->
+<section class="newsletter">
+<div class="container">
+
+<h2>Get Weekly Design Inspiration</h2>
+<p>Subscribe for the latest trends and stylish ideas.</p>
+
+<form>
+<input type="email" placeholder="Enter your email">
+<button>Subscribe</button>
+</form>
+
+</div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 DesignSpace. Crafted with style.</p>
+</footer>
+<!-- ADD THIS BEFORE </body> -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

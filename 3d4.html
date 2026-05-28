@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>360° Bedroom View</title>
+
+<link rel="stylesheet" href="https://cdn.pannellum.org/2.5/pannellum.css"/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#000;
+overflow:hidden;
+font-family:Arial,sans-serif;
+}
+
+#panorama{
+width:100%;
+height:100vh;
+filter:brightness(1.08) contrast(1.15) saturate(1.15);
+}
+
+.title{
+position:absolute;
+top:20px;
+left:20px;
+z-index:999;
+color:#fff;
+background:rgba(0,0,0,.55);
+padding:12px 20px;
+border-radius:10px;
+font-size:22px;
+font-weight:bold;
+backdrop-filter:blur(8px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="title">HD 360° Bedroom View</div>
+
+<div id="panorama"></div>
+
+<script src="https://cdn.pannellum.org/2.5/pannellum.js"></script>
+
+<script>
+
+pannellum.viewer('panorama',{
+
+type:"equirectangular",
+
+panorama:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=3000&auto=format&fit=crop",
+
+autoLoad:true,
+autoRotate:-1,
+
+showZoomCtrl:true,
+showFullscreenCtrl:true,
+
+hfov:85,
+minHfov:35,
+maxHfov:120
+
+});
+
+</script>
+
+</body>
+</html>
